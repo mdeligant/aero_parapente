@@ -1,0 +1,172 @@
+{
+ "source": "Sheets of the flying sites of the French free-flight federation (FFVL), https://intranet.ffvl.fr/terrain/<id>, read on 30 December 2026. Check the sheet before any flight. Directions are written in French: O is west.",
+ "places": [
+  {
+   "id": 1810,
+   "site": "velars",
+   "name": "Notre-Dame d'Étang, Velars est et ouest",
+   "type": "take-off",
+   "lat": 47.3015,
+   "lon": 4.9004,
+   "alt": 546,
+   "favourable": [
+    "NE",
+    "E",
+    "O",
+    "NO"
+   ],
+   "unfavourable": [
+    "SE",
+    "S",
+    "SO"
+   ]
+  },
+  {
+   "id": 1811,
+   "site": "velars",
+   "name": "Notre-Dame d'Étang",
+   "type": "landing",
+   "lat": 47.3092,
+   "lon": 4.90076,
+   "alt": 389,
+   "favourable": [],
+   "unfavourable": []
+  },
+  {
+   "id": 1987,
+   "site": "baulme",
+   "name": "Baulme-la-Roche",
+   "type": "take-off",
+   "lat": 47.3489,
+   "lon": 4.8014,
+   "alt": 562,
+   "favourable": [
+    "SO"
+   ],
+   "unfavourable": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "NO"
+   ]
+  },
+  {
+   "id": 1988,
+   "site": "baulme",
+   "name": "Baulme-la-Roche",
+   "type": "landing",
+   "lat": 47.3483,
+   "lon": 4.7961,
+   "alt": 428,
+   "favourable": [
+    "SO"
+   ],
+   "unfavourable": []
+  },
+  {
+   "id": 1124,
+   "site": "vallouise",
+   "name": "Vallouise, Puy Aillaud",
+   "type": "take-off",
+   "lat": 44.8503,
+   "lon": 6.4791,
+   "alt": 1670,
+   "favourable": [
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SO",
+    "O",
+    "NO"
+   ],
+   "unfavourable": [
+    "N"
+   ]
+  },
+  {
+   "id": 1125,
+   "site": "vallouise",
+   "name": "Vallouise",
+   "type": "landing",
+   "lat": 44.8422,
+   "lon": 6.4889,
+   "alt": 1156,
+   "favourable": [
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SO",
+    "O",
+    "NO"
+   ],
+   "unfavourable": [
+    "N"
+   ]
+  },
+  {
+   "id": 1361,
+   "site": "stvincent",
+   "name": "Saint-Vincent-les-Forts",
+   "type": "take-off",
+   "lat": 44.4433,
+   "lon": 6.3715,
+   "alt": 1275,
+   "favourable": [
+    "O",
+    "NO"
+   ],
+   "unfavourable": []
+  },
+  {
+   "id": 14189,
+   "site": "stvincent",
+   "name": "Saint-Vincent, lac",
+   "type": "landing",
+   "lat": 44.4586,
+   "lon": 6.3654,
+   "alt": 775,
+   "favourable": [
+    "N",
+    "E",
+    "O"
+   ],
+   "unfavourable": []
+  },
+  {
+   "id": 1447,
+   "site": "annecy",
+   "name": "Col de la Forclaz, Montmin",
+   "type": "take-off",
+   "lat": 45.8142,
+   "lon": 6.2469,
+   "alt": 1257,
+   "favourable": [
+    "N",
+    "O",
+    "NO"
+   ],
+   "unfavourable": [
+    "SE",
+    "S"
+   ]
+  },
+  {
+   "id": 1260,
+   "site": "annecy",
+   "name": "Doussard",
+   "type": "landing",
+   "lat": 45.781,
+   "lon": 6.2222,
+   "alt": 468,
+   "favourable": [
+    "N",
+    "S"
+   ],
+   "unfavourable": []
+  }
+ ]
+}

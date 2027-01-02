@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paragliding airflow</title>
+<link rel="alternate" hreflang="fr" href="index.html">
+<meta name="claude:search" content="Airflow analysis tool for paragliding sites in France, on IGN maps: lift, local wind, turbulence, risk zones, thermals, breezes and favourable slopes. Example site: Baulme-la-Roche.">
+<link href="lib/leaflet.css" rel="stylesheet">
+<link href="style.css?v=52" rel="stylesheet">
+</head><body class="sel">
+<dialog id="avis" aria-labelledby="avt"><h2 id="avt" tabindex="-1" autofocus style="outline:0">Tool in development, not validated</h2>
+ <p><strong>A tool for learning, not for deciding.</strong> It helps pilots who are progressing, or discovering a site, to understand how wind and terrain act there. It is best explored with an instructor or a local pilot.</p>
+ <p><strong>You use it at your own risk.</strong> It does not replace the weather station, the windsock, watching the site yourself, or the advice of local pilots and instructors.</p>
+ <ul><li>Never decide to fly, or to go somewhere, on the basis of this tool alone.</li>
+ <li>It has only been compared with wind tunnel tests and with a single weather station, near the ground. Lift and risk zones have never been checked in flight.</li>
+ <li>Risk zones do not take thermals into account, and the breeze in them is only an estimate.</li>
+ <li>It can miss a rotor or a dangerous zone. An area with no alert is not a safe area.</li>
+ <li>Thermals and breezes are experimental estimates, never compared with measurements. It ignores inversions, trees, buildings and power lines.</li></ul>
+ <p>Non-commercial use is free. Any commercial use requires the agreement of Michael DELIGANT.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><button class="go" id="okav">I have read and accept</button><button id="vlic">Read the licence</button></div></dialog>
+<div id="dev"><div class="w">Tool in development, not validated. Use at your own risk.<button id="rav">Read the warning again</button></div></div>
+<main class="w">
+<div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:12px"><h1 id="nom">Paragliding airflow</h1><p class="mut" id="sous"></p><span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px"><button id="shb" aria-expanded="false">Share</button><button id="open">Choose another area</button><a class="lang" id="lang" href="index.html" hreflang="fr" lang="fr">Français</a></span></div>
+<div id="shp" hidden><p id="shi"></p><textarea id="sht" readonly aria-label="Text to share"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="shc" style="font-size:15px;min-height:44px">Copy</button><button id="shx">Close</button></div>
+ <form id="shf"><input type="text" id="shin" placeholder="Paste a shared text here" aria-label="Shared text" autocomplete="off"><button>Open it</button></form></div>
+<p id="shm" role="status"></p>
+<div class="top">
+ <div id="lwrap"><div id="lmap"></div><div id="fr"></div></div>
+ <section class="ctl" id="zone">
+  <h2>Frame the site</h2><p>Move and zoom the map to place the terrain in the frame. France only: the terrain comes from IGN. The computation takes into account the terrain up to 3.2 km around, or 12.8 km in the mountains, and only starts when you press the button.</p>
+  <form id="zf" style="display:grid;gap:8px"><label for="zi">Town, coordinates, cartes.gouv.fr link or shared text</label><input type="text" id="zi" placeholder="Mâlain" autocomplete="off"><button>Go to this place</button></form><div id="sug"></div>
+  <div><p style="font-weight:600;margin-bottom:4px">Size of the area</p><div class="seg" id="sizes"><button data-z="1600">1.6 km</button><button data-z="3200">3.2 km</button><button data-z="4800">4.8 km</button><button data-z="6400">6.4 km</button><button data-z="10000">10 km</button><button data-z="15000">15 km</button><button data-z="20000">20 km</button></div></div>
+  <label>IGN terrain resolution<select id="mz" style="width:100%;margin-top:4px"></select></label><p id="mzi" class="mut"></p>
+  <div class="seg" id="lb"><button data-b="plan">IGN map</button><button data-b="ortho">Photo</button></div>
+  <p id="zinfo" class="num" style="font-weight:600"></p>
+  <button class="go" id="go">Start</button><button id="gof">Find favourable slopes</button><button id="back">Back to the result</button>
+  <p id="zm" class="mut" aria-live="polite"></p>
+ </section>
+ <section class="res1">
+  <div class="seg" id="layers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));margin-bottom:10px">
+   <span class="grp">Wind and terrain</span><button data-l="w">Lift</button><button data-l="v">Local wind</button><button data-l="t">Turbulence</button><button data-l="g">Gusts</button><button data-l="d">Risk zones</button><button data-l="f">Good slopes</button><span class="grp">Sun and breezes (experimental)</span><button data-l="n">Land cover</button><button data-l="s">Sunshine</button><button data-l="h">Thermals</button><button data-l="b">Breezes</button><button data-l="c">Convergence</button></div>
+  <div class="map" id="map"><img id="base" alt="IGN base map of the area" draggable="false"><img id="hi" alt="" draggable="false"><canvas id="cv"></canvas><canvas id="v3"></canvas><canvas id="v3o" tabindex="0" role="img" aria-label="3D view of the terrain and the air above it"></canvas><span class="hmap num" id="hm" hidden></span><span class="ign">© IGN</span><div class="zb"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show the whole area" title="Show the whole area" hidden>⤢</button></div><div class="bz"><div class="busy" id="vbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>Computing 3D volumes<i></i></div><div class="busy" id="rbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>Computing risk zones<i></i></div><div class="busy" id="nbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>Computing the wind for this profile<i></i></div><div class="busy" id="bbr" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden>Computing breezes and thermals<i></i></div><div class="busy" id="busy" role="progressbar" aria-valuemin="0" aria-valuemax="100">Computing the flow over the terrain<i id="bar"></i></div></div></div>
+  <div id="tl" class="num" hidden></div><div class="leg" id="leg" style="margin-top:10px"><canvas id="lg" width="600" height="14"></canvas><div id="lt" class="num"></div></div>
+  <div class="ech" id="ech" hidden><label class="st"><span>Min<output id="oemin"></output></span><input type="range" id="emin" min="0" max="95" step="1"></label><label class="st"><span>Max<output id="oemax"></output></span><input type="range" id="emax" min="5" max="100" step="1"></label><button id="echa">Fit to the map</button><button id="ech0">0 to 60 km/h</button></div>
+  <div class="v3l"><button id="v3b" aria-pressed="false" hidden>View in 3D</button><p id="v3m" class="mut" hidden></p></div>
+  <div id="v3c" hidden><div class="v3r" id="v3s"><label><input type="checkbox" value="1"><i class="d1"></i>Caution</label><label><input type="checkbox" value="2"><i class="d2"></i>Likely danger</label><label><input type="checkbox" value="3"><i class="d3"></i>High danger</label></div>
+   <div class="v3r" id="v3w" hidden><label><input type="checkbox" value="1"><i class="w1"></i>Keeps you up (+1.1 m/s)</label><label><input type="checkbox" value="2"><i class="w2"></i>+2 m/s</label><label><input type="checkbox" value="3"><i class="w3"></i>+3 m/s</label><label><input type="checkbox" value="d"><i class="d2"></i>Also show danger</label></div>
+   <div class="v3r" id="v3t" hidden><label><input type="checkbox" value="1"><i class="t1"></i>Light (0.5 m/s)</label><label><input type="checkbox" value="2"><i class="t2"></i>Moderate (1 m/s)</label><label><input type="checkbox" value="3"><i class="t3"></i>Strong (1.5 m/s)</label><label><input type="checkbox" value="w"><i class="w2"></i>Also show rising air</label></div>
+   <div class="v3r"><label class="v3k"><span>Hide above</span><input type="range" id="v3k" min="4" max="100" step="1"><output id="v3ko"></output></label><div class="seg" id="v3x" role="group" aria-label="Exaggerated heights"><button data-x="1">Terrain ×1</button><button data-x="2">×2</button><button data-x="3">×3</button></div></div>
+   <p class="mut">Drag to rotate. Two fingers, or right-click, to move. Tap the terrain to choose a point.</p><p class="mut" id="v3hd">These volumes show turbulence and strong sink; venturis and wind too strong are only on the map. Their shape is simplified, and empty space is not safe space.</p><p class="mut" id="v3hw" hidden>In green, rising air in the mean wind, with breezes if they are ticked, without thermals. Green does not mean safe: tick “Also show danger” to see the rotors. The top of the volumes has never been checked in flight and may be overestimated, especially in stable air.</p><p class="mut" id="v3ht" hidden>In purple, turbulent air in the mean wind, with the same thresholds and colours as on the map, which is a cut through it at the chosen height, with breezes if they are ticked: rotors in the lee of ridges and behind cliff edges. The light turbulence that the ground creates everywhere is not drawn, nor are thermals. In gusts it is stronger and more extended: see “Risk zones”. The volumes are smoothed, their real length may be greater, and empty space is not safe space.</p></div>
+  <p id="v3p" class="num" aria-live="polite" hidden></p>
+  <p id="expl" class="mut" style="margin-top:6px"></p><div class="under"><p id="gi" class="mut"></p><button id="fine" hidden></button></div>
+ </section>
+ <section class="ctl res1 pan">
+  <div class="sec hau" id="hauteur"><p><b>Height of the map</b></p><div class="seg" id="mode"><button data-m="s" title="Height above ground">Above ground</button><button data-m="n" title="Altitude above sea level">Fixed altitude</button></div><div class="haut2"><input type="range" id="h" min="10" max="300" step="5" aria-labelledby="lh"><span><span id="lh" hidden></span><output id="oh"></output></span></div><p id="hx" class="mut num" aria-live="polite"></p></div>
+  <div><p style="font-weight:600;margin-bottom:6px" id="ptn"></p><div class="pt num" id="pt"></div><p id="abr" class="warn" style="margin-top:10px" hidden></p><p id="al" aria-live="polite" hidden></p></div>
+  <div class="cond"><label class="li2"><span>Conditions</span><select id="ct"></select></label>
+   <details><summary>Save these settings</summary><form id="cf"><input type="text" id="cn" maxlength="40" placeholder="May north-easterly" aria-label="Name of the condition" autocomplete="off"><button>Save</button></form></details>
+   <button id="cx" hidden>Delete this condition</button><p id="cm" class="mut" role="status"></p></div>
+  <details class="sec" id="dvent" open><summary><b>Wind</b><span id="rv" class="num"></span></summary><div class="in">
+   <div class="vent" id="vbl"><svg id="dial" viewBox="-120 -120 240 240" role="slider" tabindex="0" aria-label="Direction the wind comes from" aria-valuemin="0" aria-valuemax="359"></svg>
+    <div><label class="st" id="vml"><span><span id="lvm">Mean</span><output id="ovm"></output></span><input type="range" id="vm" min="0" max="50" step="1"></label>
+    <label class="st"><span><span id="lvr">Gust</span><output id="ovr"></output></span><input type="range" id="vr" min="0" max="50" step="1"></label>
+    <p id="port" class="mut">Red: winds that give lift at the chosen point.</p></div></div>
+   <p id="mi" class="mut" role="status"></p>
+   <div id="sug2" class="warn" hidden>High terrain around the site: this setting exaggerates the wind in the valley. <button id="alb">Enter the ridge-height wind</button></div>
+   <div id="alti" class="in" hidden><p id="alh" class="mut"></p>
+    <label class="li2" id="jal"><span>Air mass</span><select id="ja"><option value="stable">Stable</option><option value="moyen">Medium</option><option value="instable">Unstable</option></select></label>
+    <p id="alf" class="warn" hidden><strong>Strong wind aloft:</strong> it can suddenly plunge into the valley (foehn, rotors). The model cannot predict this, and a calm valley proves nothing.</p></div>
+   <details class="sub" id="dprof"><summary><b>Wind profile</b><span id="rp" class="num"></span></summary><div class="in">
+   <label class="li2"><span>Source</span><select id="ref"><option value="p">Forecast at 10 m</option><option value="a">Forecast at ridge height</option><option value="b">Weather station at the point</option><option value="m">Forecast by altitude</option><option value="h">Profile drawn by hand</option></select></label>
+   <label class="li2" id="hbl" hidden><span>Mast height</span><select id="hb"><option value="3">3 m</option><option value="5">5 m</option><option value="10">10 m</option></select></label>
+   <div id="met" class="in" hidden>
+    <label class="li2"><span>Model</span><select id="mm"><option value="arome">AROME, Météo-France</option><option value="icond2">ICON-D2, DWD</option><option value="iconeu">ICON-EU, DWD</option></select></label>
+    <label class="st" id="mhl"><span>Time<output id="omh"></output></span><input type="range" id="mh" min="0" max="47" step="1"></label>
+    <p class="mut">Forecasts by Météo-France (AROME) or DWD (ICON), via <a href="https://open-meteo.com/">Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted to the terrain by this tool.</p></div>
+   <label id="fol"><span>Wind increase with height</span><select id="fo"><option value="faible">Low: well-mixed air, sunny afternoon</option><option value="normale" selected>Normal</option><option value="forte">High: stable air, night or morning</option></select></label>
+   <div id="cbv"><svg id="cb" viewBox="0 0 300 210" role="img"></svg><p id="cbt" class="mut"></p></div>
+   <div id="man" class="in" hidden><div id="mt" class="niv"></div><label class="ck"><input type="checkbox" id="md" checked>Same direction at all heights</label><button id="ma">Add a point</button><button id="msi">Start again from a simple profile</button><label class="li2" title="Altitude of the ground from which heights are counted: the plain or the valley floor"><span>Reference ground, m</span><input type="number" id="msol" step="10"></label></div>
+   <label class="li2"><span>Ground</span><select id="sol" title="Roughness of the ground around the site, which slows the wind"><option value=".1">Open grassland</option><option value=".5">Mixed woods and fields</option><option value="1">Forest</option></select></label>
+   </div></details>
+  </div></details>
+  <details class="sec" id="sun"><summary><b>Sun and breezes</b><span id="rs" class="num"></span></summary><div class="in">
+   <label class="ck" id="abl"><input type="checkbox" id="ab">Include thermal breezes in all maps</label>
+   <div class="li3"><input type="date" id="jd" aria-label="Date"><input type="range" id="jh" min="5" max="23" step="0.5" aria-label="Time"><output id="oj"></output></div>
+   <div class="bi"><label class="st"><span>High cloud<output id="ojv"></output></span><input type="range" id="jv" min="0" max="100" step="10"></label>
+   <label class="st"><span>Low cloud<output id="ojb"></output></span><input type="range" id="jb" min="0" max="100" step="10"></label></div>
+   <div class="tri"><label>Air<select id="js"><option value="stable">Stable</option><option value="moyen">Medium</option><option value="instable">Unstable</option></select></label><label>Soil<select id="jm"><option value="sec">Dry</option><option value="normal">Normal</option><option value="humide">Wet</option></select></label><label>Crops<select id="jc"><option value="vertes">Green</option><option value="mures">Ripe</option></select></label></div>
+   <label class="ck"><input type="checkbox" id="jo">Take land cover into account</label><p id="jos" class="mut"></p>
+   <label class="ck" id="jtl"><input type="checkbox" id="jt">Add the synoptic wind to breezes</label>
+  </div></details>
+  <details class="sec" id="dbr"><summary><b>Valley and lake breeze</b><span id="rb" class="num"></span></summary><div class="in">
+   <div class="bi" id="vals"><label class="st"><span title="Valley wind, on the valley floor">Valley wind<output id="ovb"></output></span><input type="range" id="vb" min="0" max="50" step="1"></label>
+    <label class="li2" id="vdl"><span>from</span><select id="vd"></select></label></div>
+   <label class="st"><span title="Lake breeze, at the shore">Lake<output id="ovl"></output></span><input type="range" id="vl" min="0" max="50" step="1"></label>
+   <p id="vln" class="mut"></p>
+   <p id="mont" class="warn" hidden><strong>Mountains:</strong> the valley wind is not computed. If you know it, set “Valley wind” above.</p>
+  </div></details>
+  <p id="jr" class="num" aria-live="polite" hidden></p>
+  <div class="sec in" style="padding:6px 12px 8px">
+   <div class="seg" id="bases"><button data-b="plan">Map</button><button data-b="ortho">Photo</button><button id="fl">Arrows</button></div>
+  </div>
+ </section>
+</div>
+<section id="risks" class="res1" hidden>
+ <h2>Dangerous zones with these settings</h2>
+ <p style="margin-top:8px">Lee-side rotor, cliff edges, strong sink, venturis and wind too strong, especially on ridges, computed at gust speed and at the chosen height.</p>
+ <label class="ck2"><input type="checkbox" id="va">Allow for the wind shifting by ±20°</label>
+ <label class="ck2"><input type="checkbox" id="ab2">Include breezes at the chosen time</label>
+ <div class="pr"><div id="prr"></div><div id="prt"></div></div>
+ <details id="slv" class="sec" hidden><summary><b>This point is in the lee</b><span id="slt"></span></summary><div class="in"><ul id="sll"></ul>
+  <p class="mut" style="max-width:none">Conditions for looking for a thermal there, based on Marc Boyer’s article “Sous le vent” (Parapente Mag no. 162, in French), written for experienced pilots. This is not a green light: the values come from the model, and the risk map still applies even if everything is ticked.</p></div></details>
+ <div id="rl" class="num"></div>
+ <p class="mut" style="margin-top:10px;max-width:none">Indicative thresholds. Caution: vertical turbulence from 0.6 m/s or sink of 2 m/s. Likely danger: 1.1 or 3.5 m/s. High danger: 1.8 or 5 m/s. Rotor keeps its strength up to 3 times the height of the terrain (1.5 km at most), then fades: half at 6 times, a fifth at 10 times. It is reduced when the wind on the ridge stays below 20 km/h. Wind too strong: caution from gusts of 30 km/h where the terrain speeds it up, likely danger at 36, high danger at 45 or from a mean wind of 36 km/h. Venturi: caution from gusts of 25 km/h, likely danger at 30, high danger at 36, the speed at which many wings no longer move forward hands up. The breeze is counted with gusts 1.3 times its mean; its rotor is only followed inside the computed area. An area with no colour is not a safe area: thermals, trees, buildings and power lines are not taken into account, nor is terrain beyond the computed grids (3.2 km around, 12.8 km in the mountains).</p>
+</section>
+<section id="sites" class="res1" hidden>
+ <h2>Favourable slopes, all wind directions</h2>
+ <p style="margin-top:8px">The page blows the wind from 16 directions and groups the slopes that give lift. Efficiency: vertical speed 50 m above ground for 1 m/s of synoptic wind. Tap a slope to put the point there and line up the wind with it.</p>
+ <div class="flt"><label>Minimum height difference <output id="ofd"></output><input type="range" id="fd" min="20" max="500" step="10"></label><label>Minimum average slope <output id="ofp"></output><input type="range" id="fp" min="12" max="40" step="1"></label><label>Minimum efficiency <output id="ofr"></output><input type="range" id="fr2" min="0.1" max="0.6" step="0.05"></label>
+ <label>Sort by<select id="fs" style="width:100%;margin-top:4px"><option value="note">Overall score</option><option value="D">Height difference</option><option value="P">Slope</option><option value="R">Efficiency</option><option value="now">Lift with the wind as set</option></select></label></div>
+ <label class="ck2"><input type="checkbox" id="ab3">Include breezes at the chosen time</label>
+ <div id="sl" class="num"></div>
+ <h3 id="sbh">Slopes soarable with the breeze alone</h3><div id="sbl" class="num"></div>
+ <p class="mut" style="margin-top:10px;max-width:none">Score out of 100: efficiency 50 (capped at 0.5), height difference 30 (capped at 300 m), slope 20 (capped at 30°). Minimum wind: synoptic wind giving 1.5 m/s, a theoretical value that is probably optimistic. A 60 m strip at the edge of the area is left out. The tool does not know whether a slope is wooded, private, forbidden, or has a take-off and a landing field.</p>
+</section>
+</main>
+<section class="cut"><div class="w" style="padding-block:28px">
+ <h2>Slice along the wind, at the chosen point</h2>
+ <p style="margin-top:8px">An unsteady simulation blows the mean wind, then the gusts, over the real terrain profile. You can watch rotors breaking away from the terrain and gusts arriving. Drag the pink point, or tap the slice, to measure elsewhere: left and right along the wind, up and down in height.</p>
+ <div class="bar"><button id="play">Start</button><div class="seg" id="gm"><button data-g="1">With gusts</button><button data-g="0">Steady wind</button></div>
+ <div class="seg" id="sm"><button data-s="w">Vertical speed</button><button data-s="u">Horizontal speed</button><button data-s="s">Measured turbulence</button></div><label class="ck2" id="isol"><input type="checkbox" id="iso" checked>Contours</label></div>
+ <div class="scw"><canvas id="sc"></canvas><button id="sp" aria-label="Measurement point: arrow keys to move it" hidden></button></div><p class="mut" id="sinfo" style="margin:6px 0 12px;max-width:none"></p>
+ <canvas id="tr"></canvas>
+ <div class="res num" id="res"></div>
+</div></section>
+<div class="w two" style="padding-block:32px">
+ <section><h2>What the model does not see</h2><ul>
+  <li>The “Wind and terrain” tabs add the synoptic wind and the breezes of the chosen time, unless you untick “Include thermal breezes” under “Sun and breezes”. They contain no thermals and no inversions. The slice only shows the synoptic wind.</li>
+  <li>The “Sun and breezes” tabs are experimental and have not been compared with any measurement. Slope breezes are estimated, but large valley winds, which arise at the scale of a whole massif, are underestimated or missing.</li>
+  <li>Land cover comes from a map made automatically by IGN from 2021 to 2023 photos: recent felling, ploughing or harvesting is not on it, and meadows and fields are often confused. The heat given off by each type relies on published average values, adjusted by hand. There is no forest-edge breeze, and no air held back then released by a hedge or the edge of a wood.</li>
+  <li>Late in the day, the strength of lift is probably overestimated: the model does not simulate the cool air settling near the ground.</li>
+  <li>The “typical conditions” are example settings, not forecasts.</li>
+  <li>2.5 to 100 m grid depending on your choice and on the memory of the device. A finer grid than the recommended one mostly helps near a cliff and within the first 20 metres; on rounded terrain it changes almost nothing. Even on the finest grid, cliff details, trees and buildings are smoothed out. On a 15 or 20 km area, small terrain features can disappear: zoom in, then “Recompute this view” before looking at a site closely.</li>
+  <li>Below 50 m above ground, the wind follows a friction profile set by “Ground”. A forest edge, hedge or sharp ridge can change it a lot.</li>
+  <li>Checked over one year (December 2025 to December 2026, daytime) against the Velars-sur-Ouche weather station, assumed to be 5 m high in “mixed woods and fields”, with the wind speed of Dijon-Longvic airport as input. When the wind on the ridge blows from north-east to east, the computation is on average 11% below the measurement (13.1 km/h computed, 14.7 measured). Any single half-hour is commonly 4 to 5 km/h off.</li>
+  <li>Behind a ridge, the air passes over a pocket of slow air instead of going down into the valley. The tool accounts for this with a simple rule: the next slope gives less lift. The map is refined a few seconds after each change of direction. Compared with a more complete computation (OpenFOAM) at 50 m above ground, the wind above ridges is still overestimated by about 20% at Velars and 5% at Baulme-la-Roche.</li>
+  <li><strong>Beware of the wind shown near the ground in hollows and on valley floors, where landing fields often lie.</strong> At 10 m above ground, the tool gives 2 to 3.5 times less wind there than OpenFOAM. Set the height to 30 m, where the two agree. Behind a ridge, the tool also shows air that is too calm: in the Alps, there is on average 2 to 4 times more wind in OpenFOAM.</li>
+  <li><strong>Give the tool the wind direction on the relief, not in the plain.</strong> At Velars, the wind on the ridge is often turned clockwise by some twenty degrees compared with the airport, sometimes much more. The error on direction then matters more than that of the computation.</li>
+  <li>Same station, in the other winds: it stands in a clearing open to the east, on the north side of the take-off, with forest on the summit and all around. In west wind, the wind collapses as predicted (3.5 km/h computed, 4.7 measured, for 17.7 at the airport), but the trees contribute: this does not prove that the computation is right behind a bare ridge. The tool does not see trees: near a forest edge, shelter and turbulence may be much stronger than shown.</li>
+  <li>In the mountains, with a “Forecast at 10 m” wind, the model forces the air over the big faces and down to the valley floors. Lift, local wind and risk zones are overestimated there. Use “Forecast at ridge height” instead.</li>
+  <li>A wind given “at 10 m” or by a weather station says nothing about the wind higher up. The tool assumes an increase with height: by default ×1.35 at 50 m, ×1.5 at 100 m, ×1.73 at 300 m, then no more. You can choose a lower or higher increase, or draw the profile by hand. Near a ridge, the terrain adds its own speed-up.</li>
+  <li>“Forecast by altitude” applies a single profile to the whole area, taken at its centre. The weather model already has its own coarse terrain and can be wrong on timing or strength: compare with a weather station before flying. This mode has not been compared with any measurement.</li>
+  <li>“Forecast at ridge height” estimates what comes down into the valleys with a simple rule (wind speed against air stability). It has only been set against the reputation of one sheltered site, Puy Aillaud, and against no measurement. It does not predict foehn, waves, or rotors reaching the ground.</li>
+  <li>The valley wind and lake breeze are the ones you enter: the tool spreads them over the terrain, it does not predict them. The lake breeze blows towards every shore with the same strength, fades over a few kilometres, and has not been compared with any measurement.</li>
+  <li>The turbulence map is a semi-empirical estimate (flow separation behind terrain), originally tuned on a 2D slice at Baulme-la-Roche. It has been compared with wind tunnel tests on a hill and a ridge (Ishihara, 1999 and 2025): the maximum strength is right within 25%, but it is placed too close to the ridge and often fades too quickly farther away. The disturbed area can therefore be longer than on the map. The air flowing backwards in a rotor is not represented. No measurement at a real site. The risk map inherits this: it can miss a rotor.</li>
+  <li>Venturis are found from the width of the valley. The speed-up shown, ×2 at most, is an order of magnitude never compared with measurements. The Local wind tab underestimates it.</li>
+  <li>The slice is 2D, but it takes from the 3D computation the air that goes around the terrain and the friction set by “Ground”. On windward slopes it usually gives 10 to 30% less than the lift map. Behind an isolated hill, it shows far too little turbulence: for rotors, rely on the maps.</li>
+  <li>Always check against the weather station, the windsock and local pilots. This is not a flight decision tool.</li></ul></section>
+</div>
+<section class="w lic" id="mentions" style="padding-block:8px 32px">
+ <p class="mut"><strong>A comment, an error, a site you know well that does not look like the map?</strong> Write to <a id="ecrire" href="mailto:contact@aero-parapente.fr?subject=Feedback%20on%20Paragliding%20airflow">contact@aero-parapente.fr</a>. The link opens your mail program and attaches the address of the view on screen: you can delete it.</p>
+ <details><summary>Sources and components</summary><ul>
+  <li><strong>Base maps, aerial photographs, elevation and land cover:</strong> © IGN, Géoplateforme, <a href="https://cartes.gouv.fr/">cartes.gouv.fr</a> (Plan IGN, BD ORTHO, RGE ALTI, CoSIA 2021-2023), under <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Data requested from IGN at the time of the computation, then transformed by this tool. Those of the example were retrieved in December 2026.</li>
+  <li><strong>Terrain of the Baulme-la-Roche example:</strong> tiles © <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, from IGN open data for France. Cross-checked with the IGN elevation API: standard deviation of 0.3 m over 15 points.</li>
+  <li><strong>Heat by land cover:</strong> albedos and Bowen ratios from the EPA AERSURFACE tables, as given in <a href="https://www.ontario.ca/document/guideline-11-air-dispersion-modelling-guideline-ontario/model-input-data-geographical-information-inputs">Ontario’s Guideline A-11</a>; forests adjusted after <a href="https://doi.org/10.1029/2001WR000989">Wilson et al. 2002</a> (FLUXNET network).</li>
+  <li><strong>Flying in the lee:</strong> wind, height and convection benchmarks from Marc Boyer’s article “Sous le vent”, Parapente Mag no. 162 (<a href="https://soaring.fr">soaring.fr</a>).</li>
+  <li><strong>Wind forecasts by altitude:</strong> AROME model © Météo-France, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>; ICON models © Deutscher Wetterdienst, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; provided by <a href="https://open-meteo.com/">Open-Meteo.com</a>, CC BY 4.0, free for non-commercial use. Interpolated and adapted to the terrain by this tool.</li>
+  <li><strong>Place search:</strong> Géoplateforme geocoding, Base Adresse Nationale.</li>
+  <li><strong>Measurements used for the checks, not included in the tool:</strong> wind at Velars-sur-Ouche © contributors of the <a href="https://openwindmap.org">OpenWindMap</a> wind network (station 2013, run by the club Les Ailes de Bourgogne), and observations from Dijon-Longvic airport archived by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>.</li>
+  <li><strong>Method:</strong> mass-conserving flow, nested grids, unsteady 2D slice. Ridge speed-up compared with Annex A.3 of Eurocode EN 1991-1-4.</li>
+  <li><strong>Interactive map:</strong> <a href="https://leafletjs.com/">Leaflet 1.9.4</a>, © Volodymyr Agafonkin and CloudMade, 2-clause BSD licence. <strong>Font:</strong> Hanken Grotesk, SIL Open Font License. Both are hosted with the site.</li>
+ </ul><p>The organisations named do not endorse the tool and are not responsible for it.</p></details>
+ <details id="ment"><summary>Legal notice and personal data</summary>
+  <p><strong>Publisher:</strong> Michael DELIGANT, in a non-professional capacity, <a href="mailto:contact@aero-parapente.fr">contact@aero-parapente.fr</a>. <strong>Host:</strong> OVH SAS, 2 rue Kellermann, 59100 Roubaix, France, telephone 1007 (from France).</p>
+  <ul><li><strong>No account, no advertising, no audience measurement, no cookie.</strong> The computations run in your browser.</li>
+  <li><strong>Your settings</strong> (warning read, saved conditions, last area, colour scale, computing speed) stay in your browser. Clear the site data to delete them.</li>
+  <li><strong>Requests sent directly by your browser:</strong> to IGN for maps, terrain and place search; to Open-Meteo, in Switzerland, if you ask for a forecast (centre of the area, rounded to about 1 km). These services receive your IP address, like any site you visit.</li>
+  <li><strong>The host</strong> keeps technical connection logs, including the IP address. The author does not use them to track visitors.</li>
+  <li><strong>If you write,</strong> your address is only used to reply. To see, correct or delete your messages, write to the same address. You can complain to the French authority, <a href="https://www.cnil.fr/">CNIL</a>.</li></ul></details>
+ <details id="lic"><summary>Author and licence</summary>
+  <p>© 2026 Michael DELIGANT, author of the tool. Code published under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a> licence. Only the full text of the licence is binding; in short:</p>
+  <ul><li><strong>You may</strong> use, copy, modify and share the tool and its code, personally or within a club or association, for non-commercial purposes.</li>
+  <li><strong>You must</strong> include the licence and the line “Required Notice: Copyright 2026 Michael DELIGANT” with every copy, modified or not.</li>
+  <li><strong>You may not</strong> use it commercially, alone or as part of another service, without the written agreement of the author, who offers commercial licences and partnerships. Contact: <a href="mailto:contact@aero-parapente.fr?subject=Paragliding%20airflow%20licence">contact@aero-parapente.fr</a>.</li>
+  <li><strong>No warranty:</strong> the tool is provided as is, in development and without validation. The pilot alone is responsible for the decision to fly.</li></ul></details></section>
+<script src="lib/leaflet.js"></script>
+<script id="eng" src="js/engine.js?v=52"></script>
+<script id="eng3" src="js/landcover.js?v=52"></script>
+<script id="eng2" src="js/thermal.js?v=52"></script>
+<script src="js/weather.js?v=52"></script>
+<script src="js/conditions.js?v=52"></script>
+<script src="js/view3d.js?v=52"></script>
+<script src="js/app/state.js?v=52"></script>
+<script src="js/app/point.js?v=52"></script>
+<script src="js/app/wind-field.js?v=52"></script>
+<script src="js/app/map.js?v=52"></script>
+<script src="js/app/breezes.js?v=52"></script>
+<script src="js/app/landcover-map.js?v=52"></script>
+<script src="js/app/wind-profile.js?v=52"></script>
+<script src="js/app/presets.js?v=52"></script>
+<script src="js/app/hazards.js?v=52"></script>
+<script src="js/app/launch-sites.js?v=52"></script>
+<script src="js/app/texts.js?v=52"></script>
+<script src="js/app/cross-section.js?v=52"></script>
+<script src="js/app/terrain.js?v=52"></script>
+<script src="js/app/zone-picker.js?v=52"></script>
+<script src="js/app/sharing.js?v=52"></script>
+<script src="js/app/volumes3d.js?v=52"></script>
+<script src="js/app/main.js?v=52"></script>
+</body></html>
