@@ -10,6 +10,8 @@ The project is published under a non-commercial licence, and the author wishes t
 - you remain its author, and will be credited as a contributor;
 - you grant Michael DELIGANT the non-exclusive, free, worldwide and transferable right, for the whole legal duration of the rights, to use, modify and distribute this contribution, in any medium and under any licence, commercial licences included.
 
+If you used an AI tool to write a significant part of your contribution, say so, and check the result yourself before you propose it.
+
 Write in your proposal: "I accept the terms of CONTRIBUTING.md".
 
 ## Code style
