@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Votre retour sur l’outil</title>
+<link rel="alternate" hreflang="en" href="feedback.html">
+<link href="style.css?v=53" rel="stylesheet">
+</head><body class="fb">
+<main class="w">
+<div class="fbh"><h1>Votre retour sur l’outil</h1><a class="lang" id="back" href="index.html">Revenir à l’outil</a><a class="lang" id="lang" href="feedback.html" hreflang="en" lang="en">English</a></div>
+<p>Vous avez essayé les cartes sur un site que vous connaissez ? Dites ce qui est juste, ce qui est faux, et ce qui n’est pas clair. Comptez deux minutes. Toutes les questions sont facultatives.</p>
+<p>La page prépare un courriel, que vous relisez et envoyez vous-même à <a href="mailto:contact@aero-parapente.fr">contact@aero-parapente.fr</a>. Rien n’est envoyé ni enregistré par le site.</p>
+<p class="warn">Un accident ou un danger immédiat ? N’utilisez pas cette page : appelez le 112.</p>
+<form id="form" data-subject="Retour sur Aérologie parapente" data-say="{&quot;copied&quot;: &quot;Message copié.&quot;, &quot;fail&quot;: &quot;La copie a échoué : sélectionnez le texte et copiez-le.&quot;, &quot;empty&quot;: &quot;(aucune réponse pour l’instant)&quot;, &quot;yes&quot;: &quot;Oui&quot;, &quot;no&quot;: &quot;Non&quot;, &quot;cite&quot;: &quot;Citation anonyme acceptée&quot;, &quot;tech&quot;: &quot;Technique&quot;, &quot;screen&quot;: &quot;écran&quot;, &quot;long&quot;: &quot;Le message est long : il a été copié. Collez-le dans le courriel qui s’ouvre.&quot;, &quot;longbody&quot;: &quot;[Collez ici le message copié]&quot;, &quot;hello&quot;: &quot;Bonjour,&quot;}">
+ <fieldset data-q="Vous êtes"><legend>Vous êtes</legend><div class="opts"><label><input type="radio" name="who" value="Élève ou pilote débutant">Élève ou pilote débutant</label><label><input type="radio" name="who" value="Pilote autonome">Pilote autonome</label><label><input type="radio" name="who" value="Moniteur ou biplaceur">Moniteur ou biplaceur</label><label><input type="radio" name="who" value="Autre">Autre</label></div></fieldset>
+ <div class="q" data-q="Site et vue concernés"><label for="site">Site et vue concernés</label><p class="mut" id="siteh">Lien de la vue que vous regardiez. Vous pouvez le remplacer par un nom de site.</p><input type="text" id="site" placeholder="Site, commune ou lien partagé" aria-describedby="siteh" autocomplete="off"></div>
+ <section data-group="Par rapport à ce que vous connaissez du site"><h2>Par rapport à ce que vous connaissez du site</h2><p class="mut">Comparez à vos vols ou à ce que dit le club, pas à une autre carte.</p>
+ <fieldset data-q="Ascendances : où ça porte"><legend>Ascendances : où ça porte</legend><div class="opts"><label><input type="radio" name="c0" value="Juste">Juste</label><label><input type="radio" name="c0" value="En partie">En partie</label><label><input type="radio" name="c0" value="Faux">Faux</label><label><input type="radio" name="c0" value="Je ne sais pas">Je ne sais pas</label></div></fieldset>
+ <fieldset data-q="Turbulence et zones sous le vent"><legend>Turbulence et zones sous le vent</legend><div class="opts"><label><input type="radio" name="c1" value="Juste">Juste</label><label><input type="radio" name="c1" value="En partie">En partie</label><label><input type="radio" name="c1" value="Faux">Faux</label><label><input type="radio" name="c1" value="Je ne sais pas">Je ne sais pas</label></div></fieldset>
+ <fieldset data-q="Force du vent"><legend>Force du vent</legend><div class="opts"><label><input type="radio" name="c2" value="Juste">Juste</label><label><input type="radio" name="c2" value="En partie">En partie</label><label><input type="radio" name="c2" value="Faux">Faux</label><label><input type="radio" name="c2" value="Je ne sais pas">Je ne sais pas</label></div></fieldset>
+ <div class="q" data-q="Qu’est-ce qui ne correspond pas, ou correspond bien ?"><label for="diff">Qu’est-ce qui ne correspond pas, ou correspond bien ?</label><p class="mut" id="diffh">Si possible : l’endroit, la direction et la force du vent, la hauteur, la date.</p><textarea id="diff" rows="3" aria-describedby="diffh"></textarea></div></section>
+ <fieldset data-q="L’outil est-il facile à comprendre ?"><legend>L’outil est-il facile à comprendre ?</legend><div class="opts"><label><input type="radio" name="clear" value="Oui">Oui</label><label><input type="radio" name="clear" value="À peu près">À peu près</label><label><input type="radio" name="clear" value="Non">Non</label></div></fieldset>
+ <div class="q" data-q="Qu’est-ce qui n’était pas clair ou difficile à trouver ?"><label for="unclear">Qu’est-ce qui n’était pas clair ou difficile à trouver ?</label><textarea id="unclear" rows="3"></textarea></div>
+ <div class="q" data-q="Quelque chose pourrait-il tromper un élève ?"><label for="mislead">Quelque chose pourrait-il tromper un élève ?</label><p class="mut" id="misleadh">Une carte qui rassure à tort, un mot mal compris, une couleur ambiguë.</p><textarea id="mislead" rows="3" aria-describedby="misleadh"></textarea></div>
+ <div class="q" data-q="Autre remarque, idée ou erreur"><label for="other">Autre remarque, idée ou erreur</label><textarea id="other" rows="3"></textarea></div>
+ <label class="ck2"><input type="checkbox" id="quote">J’accepte que mes remarques soient citées, sans mon nom, dans la documentation ou dans un article.</label>
+ <label class="ck2"><input type="checkbox" id="tech">Joindre le type de navigateur et la taille d’écran (utile en cas de problème d’affichage)</label>
+ <div class="q out"><label for="msg">Votre message</label><p class="mut" id="msgh">Relisez-le et modifiez-le si besoin. Il se met à jour avec vos réponses, sauf si vous le modifiez ici.</p><textarea id="msg" rows="12" aria-describedby="msgh"></textarea></div>
+ <div class="bar"><button class="go" id="send">Ouvrir ma messagerie</button><button type="button" id="copy">Copier le message</button><button type="button" id="redo" hidden>Reprendre mes réponses</button></div>
+ <p id="state" role="status"></p>
+ <p class="mut">Si rien ne s’ouvre, copiez le message et envoyez-le à contact@aero-parapente.fr depuis votre messagerie habituelle.</p>
+ <p class="mut">Votre courriel ne sert qu’à améliorer l’outil et à vous répondre. Il n’est ni publié ni transmis, sauf vos remarques sans votre nom si vous avez coché la case de citation. Pour le faire effacer, écrivez à la même adresse. N’envoyez pas de trace de vol ni d’information sur d’autres personnes sans leur accord.</p>
+</form>
+</main>
+<script src="js/feedback.js?v=53"></script>
+</body></html>

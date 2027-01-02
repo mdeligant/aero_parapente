@@ -18,7 +18,7 @@ Designed and developed by **Michael DELIGANT**.
 
 **Commercial use, integration in a service or partnership** (clubs, schools, federation, weather services): a separate licence is possible, with the written agreement of the author. Contact: contact@aero-parapente.fr.
 
-**Remarks and errors:** contact@aero-parapente.fr, or an issue in this repository. See also [CONTRIBUTING.md](CONTRIBUTING.md).
+**Remarks and errors:** [feedback page](https://www.aero-parapente.fr/dev/feedback.html), contact@aero-parapente.fr, or an issue in this repository. See also [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Use of artificial intelligence
 
@@ -47,6 +47,7 @@ Add `?exemple` to the address to open the example of Baulme-la-Roche directly, w
 | `docs/js/weather.js` | Wind by altitude: AROME and ICON forecasts (Open-Meteo), wind field that follows the profile |
 | `docs/js/conditions.js` | Typical conditions offered in the list |
 | `docs/js/view3d.js` | 3D display: surfaces of equal value, WebGL 2, no external library |
+| `docs/retours.html`, `docs/feedback.html`, `docs/js/feedback.js` | Feedback page, in French and in English: it prepares an email that the user sends; nothing is stored |
 | `docs/js/fr.js` | French texts of the interface |
 | `docs/js/app/` | The page itself, one file per theme (below) |
 | `docs/data/` | Example of Baulme-la-Roche |
@@ -94,7 +95,7 @@ These are plain scripts that share the same global names, without modules: the p
 
 ### After each change: increase the version number
 
-In `docs/index.html` and `docs/en.html`, files are called with a number (`main.js?v=52`). Increase it everywhere each time you publish. Otherwise a browser may keep an old file in memory and mix it with the new ones: buttons without effect, empty map.
+In `docs/index.html` and `docs/en.html`, files are called with a number (`main.js?v=53`). Increase it everywhere each time you publish. Otherwise a browser may keep an old file in memory and mix it with the new ones: buttons without effect, empty map.
 
 ### Add or correct a typical condition
 

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your feedback on the tool</title>
+<link rel="alternate" hreflang="fr" href="retours.html">
+<link href="style.css?v=53" rel="stylesheet">
+</head><body class="fb">
+<main class="w">
+<div class="fbh"><h1>Your feedback on the tool</h1><a class="lang" id="back" href="en.html">Back to the tool</a><a class="lang" id="lang" href="retours.html" hreflang="fr" lang="fr">Français</a></div>
+<p>Have you tried the maps on a site you know? Tell us what is right, what is wrong, and what is not clear. It takes about two minutes. All questions are optional.</p>
+<p>This page prepares an email, which you check and send yourself to <a href="mailto:contact@aero-parapente.fr">contact@aero-parapente.fr</a>. The site neither sends nor stores anything.</p>
+<p class="warn">An accident or an immediate danger? Do not use this page: call 112.</p>
+<form id="form" data-subject="Feedback on Paragliding airflow" data-say="{&quot;copied&quot;: &quot;Message copied.&quot;, &quot;fail&quot;: &quot;Copying failed: select the text and copy it.&quot;, &quot;empty&quot;: &quot;(no answer yet)&quot;, &quot;yes&quot;: &quot;Yes&quot;, &quot;no&quot;: &quot;No&quot;, &quot;cite&quot;: &quot;Anonymous quotation accepted&quot;, &quot;tech&quot;: &quot;Technical&quot;, &quot;screen&quot;: &quot;screen&quot;, &quot;long&quot;: &quot;The message is long: it has been copied. Paste it into the email that opens.&quot;, &quot;longbody&quot;: &quot;[Paste the copied message here]&quot;, &quot;hello&quot;: &quot;Hello,&quot;}">
+ <fieldset data-q="You are"><legend>You are</legend><div class="opts"><label><input type="radio" name="who" value="Student or beginner pilot">Student or beginner pilot</label><label><input type="radio" name="who" value="Independent pilot">Independent pilot</label><label><input type="radio" name="who" value="Instructor or tandem pilot">Instructor or tandem pilot</label><label><input type="radio" name="who" value="Other">Other</label></div></fieldset>
+ <div class="q" data-q="Site and view"><label for="site">Site and view</label><p class="mut" id="siteh">Link to the view you were looking at. You can replace it with the name of a site.</p><input type="text" id="site" placeholder="Site, town or shared link" aria-describedby="siteh" autocomplete="off"></div>
+ <section data-group="Compared with what you know of the site"><h2>Compared with what you know of the site</h2><p class="mut">Compare with your flights or with what the club says, not with another map.</p>
+ <fieldset data-q="Lift: where it works"><legend>Lift: where it works</legend><div class="opts"><label><input type="radio" name="c0" value="Right">Right</label><label><input type="radio" name="c0" value="Partly">Partly</label><label><input type="radio" name="c0" value="Wrong">Wrong</label><label><input type="radio" name="c0" value="I don’t know">I don’t know</label></div></fieldset>
+ <fieldset data-q="Turbulence and lee-side zones"><legend>Turbulence and lee-side zones</legend><div class="opts"><label><input type="radio" name="c1" value="Right">Right</label><label><input type="radio" name="c1" value="Partly">Partly</label><label><input type="radio" name="c1" value="Wrong">Wrong</label><label><input type="radio" name="c1" value="I don’t know">I don’t know</label></div></fieldset>
+ <fieldset data-q="Wind strength"><legend>Wind strength</legend><div class="opts"><label><input type="radio" name="c2" value="Right">Right</label><label><input type="radio" name="c2" value="Partly">Partly</label><label><input type="radio" name="c2" value="Wrong">Wrong</label><label><input type="radio" name="c2" value="I don’t know">I don’t know</label></div></fieldset>
+ <div class="q" data-q="What does not match, or matches well?"><label for="diff">What does not match, or matches well?</label><p class="mut" id="diffh">If possible: the place, the direction and strength of the wind, the height, the date.</p><textarea id="diff" rows="3" aria-describedby="diffh"></textarea></div></section>
+ <fieldset data-q="Is the tool easy to understand?"><legend>Is the tool easy to understand?</legend><div class="opts"><label><input type="radio" name="clear" value="Yes">Yes</label><label><input type="radio" name="clear" value="More or less">More or less</label><label><input type="radio" name="clear" value="No">No</label></div></fieldset>
+ <div class="q" data-q="What was not clear or hard to find?"><label for="unclear">What was not clear or hard to find?</label><textarea id="unclear" rows="3"></textarea></div>
+ <div class="q" data-q="Could something mislead a student?"><label for="mislead">Could something mislead a student?</label><p class="mut" id="misleadh">A map that reassures wrongly, a word misunderstood, an ambiguous colour.</p><textarea id="mislead" rows="3" aria-describedby="misleadh"></textarea></div>
+ <div class="q" data-q="Any other remark, idea or error"><label for="other">Any other remark, idea or error</label><textarea id="other" rows="3"></textarea></div>
+ <label class="ck2"><input type="checkbox" id="quote">I agree that my remarks may be quoted, without my name, in the documentation or in an article.</label>
+ <label class="ck2"><input type="checkbox" id="tech">Attach the type of browser and the screen size (useful for display problems)</label>
+ <div class="q out"><label for="msg">Your message</label><p class="mut" id="msgh">Check it and change it if needed. It follows your answers, unless you edit it here.</p><textarea id="msg" rows="12" aria-describedby="msgh"></textarea></div>
+ <div class="bar"><button class="go" id="send">Open my email program</button><button type="button" id="copy">Copy the message</button><button type="button" id="redo" hidden>Use my answers again</button></div>
+ <p id="state" role="status"></p>
+ <p class="mut">If nothing opens, copy the message and send it to contact@aero-parapente.fr from your usual email.</p>
+ <p class="mut">Your email is only used to improve the tool and to answer you. It is neither published nor passed on, except for your remarks without your name if you ticked the quotation box. To have it deleted, write to the same address. Do not send flight tracks or information about other people without their consent.</p>
+</form>
+</main>
+<script src="js/feedback.js?v=53"></script>
+</body></html>

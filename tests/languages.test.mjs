@@ -77,27 +77,33 @@ test('each text of the code has a French translation, with the same values', (t)
     'unused translations',
   );
 });
-test('both pages have the same controls and the same structure', () => {
-  const fr = read('index.html');
-  const en = read('en.html');
-  const ids = (s) => [...s.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
-  const tags = (s) =>
-    s
-      .replace(/<script src="js\/fr\.js[^"]*"><\/script>\n/, '')
-      .match(/<\/?[a-z0-9]+/g)
-      .join(' ');
-  assert.deepEqual(ids(en), ids(fr));
-  assert.equal(new Set(ids(fr)).size, ids(fr).length, 'duplicate id');
-  assert.equal(tags(en), tags(fr));
-  for (const a of ['min', 'max', 'step', 'data-l', 'value']) {
-    const x = (s) => [...s.matchAll(new RegExp(`\\s${a}="([^"]*)"`, 'g'))].map((m) => m[1]);
-    assert.deepEqual(x(en), x(fr), a);
-  }
-});
+for (const [frPage, enPage] of [
+  ['index.html', 'en.html'],
+  ['retours.html', 'feedback.html'],
+])
+  test(`${frPage} and ${enPage} have the same controls and the same structure`, () => {
+    const fr = read(frPage);
+    const en = read(enPage);
+    const ids = (s) => [...s.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    const tags = (s) =>
+      s
+        .replace(/<script src="js\/fr\.js[^"]*"><\/script>\n/, '')
+        .match(/<\/?[a-z0-9]+/g)
+        .join(' ');
+    assert.deepEqual(ids(en), ids(fr));
+    assert.equal(new Set(ids(fr)).size, ids(fr).length, 'duplicate id');
+    assert.equal(tags(en), tags(fr));
+    for (const a of ['min', 'max', 'step', 'data-l', ...(frPage == 'index.html' ? ['value'] : ['name'])]) {
+      const x = (s) => [...s.matchAll(new RegExp(`\\s${a}="([^"]*)"`, 'g'))].map((m) => m[1]);
+      assert.deepEqual(x(en), x(fr), a);
+    }
+  });
 test('all files of a page are called with the same version number, and exist', () => {
   for (const [page, count] of [
     ['index.html', 25],
     ['en.html', 24],
+    ['retours.html', 2],
+    ['feedback.html', 2],
   ]) {
     const L = [...read(page).matchAll(/(?:src|href)="((?:js|data)\/[^"]+|style\.css[^"]*)"/g)].map(
       (m) => m[1],

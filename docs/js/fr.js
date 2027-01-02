@@ -370,7 +370,6 @@ const TRANSLATION = {
     'Envoyez ce texte : le lien ouvre l’outil sur ce site, avec ce vent, ce point et cette vue.',
   'Send this text to another pilot: they paste it as is into their copy of the tool, under “Share”.':
     'Envoyez ce texte à un autre pilote : il le colle tel quel dans sa copie de l’outil, sous « Partager ».',
-  'View on screen:': 'Vue affichée :',
   Copied: 'Copié',
   'Selected: copy with Ctrl+C': 'Sélectionné : copiez avec Ctrl+C',
   Copy: 'Copier',

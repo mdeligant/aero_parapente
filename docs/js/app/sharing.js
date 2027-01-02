@@ -328,18 +328,13 @@ function updateShareText() {
     ? tr('Send this text: the link opens the tool on this site, with this wind, point and view.')
     : tr('Send this text to another pilot: they paste it as is into their copy of the tool, under “Share”.');
 }
-// User feedback: the message contains the address of the displayed view, which the author can open again
-$('ecrire').onclick = (e) => {
-  const a = e.currentTarget;
-  a.href =
-    a.href.split('&body=')[0] +
-    (site && S
-      ? '&body=' +
-        encodeURIComponent(
-          `\n\n${tr('View on screen:')} ${ON_WEB ? location.href.split('#')[0] : ''}#${shareCode()}`,
-        )
-      : '');
-};
+// Feedback page: it receives the code of the displayed view, which the author can then open again
+for (const i of ['avislien', 'ecrire']) {
+  $(i).onclick = (e) => {
+    const a = e.currentTarget;
+    a.href = a.href.split('#')[0] + (site && S ? '#' + shareCode() : '');
+  };
+}
 $('shb').onclick = () => {
   const o = $('shp').hidden;
   $('shp').hidden = !o;

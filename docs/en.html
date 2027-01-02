@@ -3,7 +3,7 @@
 <title>Paragliding airflow</title>
 <link rel="alternate" hreflang="fr" href="index.html">
 <link href="lib/leaflet.css" rel="stylesheet">
-<link href="style.css?v=52" rel="stylesheet">
+<link href="style.css?v=53" rel="stylesheet">
 </head><body class="sel">
 <dialog id="avis" aria-labelledby="avt"><h2 id="avt" tabindex="-1" autofocus style="outline:0">Tool in development, not validated</h2>
  <p><strong>A tool for learning, not for deciding.</strong> It helps pilots who are progressing, or discovering a site, to understand how wind and terrain act there. It is best explored with an instructor or a local pilot.</p>
@@ -15,7 +15,7 @@
  <li>Thermals and breezes are experimental estimates, never compared with measurements. It ignores inversions, trees, buildings and power lines.</li></ul>
  <p>Non-commercial use is free. Any commercial use requires the agreement of Michael DELIGANT.</p>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><button class="go" id="okav">I have read and accept</button><button id="vlic">Read the licence</button></div></dialog>
-<div id="dev"><div class="w">Tool in development, not validated. Use at your own risk.<button id="rav">Read the warning again</button></div></div>
+<div id="dev"><div class="w">Tool in development, not validated. Use at your own risk.<button id="rav">Read the warning again</button><a id="avislien" href="feedback.html" target="_blank" rel="noopener">Give feedback</a></div></div>
 <main class="w">
 <div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:12px"><h1 id="nom">Paragliding airflow</h1><p class="mut" id="sous"></p><span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px"><button id="shb" aria-expanded="false">Share</button><button id="open">Choose another area</button><a class="lang" id="lang" href="index.html" hreflang="fr" lang="fr">Français</a></span></div>
 <div id="shp" hidden><p id="shi"></p><textarea id="sht" readonly aria-label="Text to share"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="shc" style="font-size:15px;min-height:44px">Copy</button><button id="shx">Close</button></div>
@@ -155,7 +155,7 @@
   <li>Always check against the weather station, the windsock and local pilots. This is not a flight decision tool.</li></ul></section>
 </div>
 <section class="w lic" id="mentions" style="padding-block:8px 32px">
- <p class="mut"><strong>A comment, an error, a site you know well that does not look like the map?</strong> Write to <a id="ecrire" href="mailto:contact@aero-parapente.fr?subject=Feedback%20on%20Paragliding%20airflow">contact@aero-parapente.fr</a>. The link opens your mail program and attaches the address of the view on screen: you can delete it.</p>
+ <p class="mut"><strong>A comment, an error, a site you know well that does not look like the map?</strong> <a id="ecrire" href="feedback.html" target="_blank" rel="noopener">Give your feedback</a> in two minutes, or write to <a href="mailto:contact@aero-parapente.fr">contact@aero-parapente.fr</a>.</p>
  <details><summary>Sources and components</summary><ul>
   <li><strong>Base maps, aerial photographs, elevation and land cover:</strong> © IGN, Géoplateforme, <a href="https://cartes.gouv.fr/">cartes.gouv.fr</a> (Plan IGN, BD ORTHO, RGE ALTI, CoSIA 2021-2023), under <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Data requested from IGN at the time of the computation, then transformed by this tool. Those of the example were retrieved in December 2026.</li>
   <li><strong>Terrain of the Baulme-la-Roche example:</strong> tiles © <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, from IGN open data for France. Cross-checked with the IGN elevation API: standard deviation of 0.3 m over 15 points.</li>
@@ -182,27 +182,27 @@
   <li><strong>You may not</strong> use it commercially, alone or as part of another service, without the written agreement of the author, who offers commercial licences and partnerships. Contact: <a href="mailto:contact@aero-parapente.fr?subject=Paragliding%20airflow%20licence">contact@aero-parapente.fr</a>.</li>
   <li><strong>No warranty:</strong> the tool is provided as is, in development and without validation. The pilot alone is responsible for the decision to fly.</li></ul></details></section>
 <script src="lib/leaflet.js"></script>
-<script id="eng" src="js/engine.js?v=52"></script>
-<script id="eng3" src="js/landcover.js?v=52"></script>
-<script id="eng2" src="js/thermal.js?v=52"></script>
-<script src="js/weather.js?v=52"></script>
-<script src="js/conditions.js?v=52"></script>
-<script src="js/view3d.js?v=52"></script>
-<script src="js/app/state.js?v=52"></script>
-<script src="js/app/point.js?v=52"></script>
-<script src="js/app/wind-field.js?v=52"></script>
-<script src="js/app/map.js?v=52"></script>
-<script src="js/app/breezes.js?v=52"></script>
-<script src="js/app/landcover-map.js?v=52"></script>
-<script src="js/app/wind-profile.js?v=52"></script>
-<script src="js/app/presets.js?v=52"></script>
-<script src="js/app/hazards.js?v=52"></script>
-<script src="js/app/launch-sites.js?v=52"></script>
-<script src="js/app/texts.js?v=52"></script>
-<script src="js/app/cross-section.js?v=52"></script>
-<script src="js/app/terrain.js?v=52"></script>
-<script src="js/app/zone-picker.js?v=52"></script>
-<script src="js/app/sharing.js?v=52"></script>
-<script src="js/app/volumes3d.js?v=52"></script>
-<script src="js/app/main.js?v=52"></script>
+<script id="eng" src="js/engine.js?v=53"></script>
+<script id="eng3" src="js/landcover.js?v=53"></script>
+<script id="eng2" src="js/thermal.js?v=53"></script>
+<script src="js/weather.js?v=53"></script>
+<script src="js/conditions.js?v=53"></script>
+<script src="js/view3d.js?v=53"></script>
+<script src="js/app/state.js?v=53"></script>
+<script src="js/app/point.js?v=53"></script>
+<script src="js/app/wind-field.js?v=53"></script>
+<script src="js/app/map.js?v=53"></script>
+<script src="js/app/breezes.js?v=53"></script>
+<script src="js/app/landcover-map.js?v=53"></script>
+<script src="js/app/wind-profile.js?v=53"></script>
+<script src="js/app/presets.js?v=53"></script>
+<script src="js/app/hazards.js?v=53"></script>
+<script src="js/app/launch-sites.js?v=53"></script>
+<script src="js/app/texts.js?v=53"></script>
+<script src="js/app/cross-section.js?v=53"></script>
+<script src="js/app/terrain.js?v=53"></script>
+<script src="js/app/zone-picker.js?v=53"></script>
+<script src="js/app/sharing.js?v=53"></script>
+<script src="js/app/volumes3d.js?v=53"></script>
+<script src="js/app/main.js?v=53"></script>
 </body></html>

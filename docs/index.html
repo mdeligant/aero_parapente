@@ -3,7 +3,7 @@
 <title>Aérologie parapente</title>
 <link rel="alternate" hreflang="en" href="en.html">
 <link href="lib/leaflet.css" rel="stylesheet">
-<link href="style.css?v=52" rel="stylesheet">
+<link href="style.css?v=53" rel="stylesheet">
 </head><body class="sel">
 <dialog id="avis" aria-labelledby="avt"><h2 id="avt" tabindex="-1" autofocus style="outline:0">Outil en développement, non validé</h2>
  <p><strong>Un outil pour apprendre, pas pour décider.</strong> Il aide les pilotes en progression, ou qui découvrent un site, à comprendre comment le vent et le relief y agissent. Le mieux est de l’explorer avec un moniteur ou un pilote local.</p>
@@ -15,7 +15,7 @@
  <li>Les thermiques et les brises sont des estimations expérimentales, jamais comparées à des mesures. Il ignore les inversions, les arbres, les bâtiments et les lignes électriques.</li></ul>
  <p>L’usage non commercial est libre. Tout usage commercial demande l’accord de Michael DELIGANT.</p>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><button class="go" id="okav">J’ai lu et j’accepte</button><button id="vlic">Lire la licence</button></div></dialog>
-<div id="dev"><div class="w">Outil en développement, non validé. Utilisation à vos risques et périls.<button id="rav">Relire l’avertissement</button></div></div>
+<div id="dev"><div class="w">Outil en développement, non validé. Utilisation à vos risques et périls.<button id="rav">Relire l’avertissement</button><a id="avislien" href="retours.html" target="_blank" rel="noopener">Donner mon avis</a></div></div>
 <main class="w">
 <div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:12px"><h1 id="nom">Aérologie parapente</h1><p class="mut" id="sous"></p><span style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px"><button id="shb" aria-expanded="false">Partager</button><button id="open">Choisir une autre zone</button><a class="lang" id="lang" href="en.html" hreflang="en" lang="en">English</a></span></div>
 <div id="shp" hidden><p id="shi"></p><textarea id="sht" readonly aria-label="Texte à partager"></textarea><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="go" id="shc" style="font-size:15px;min-height:44px">Copier</button><button id="shx">Fermer</button></div>
@@ -155,7 +155,7 @@
   <li>À confronter à la balise, à la biroute et aux pilotes locaux. Ce n’est pas un outil de décision de vol.</li></ul></section>
 </div>
 <section class="w lic" id="mentions" style="padding-block:8px 32px">
- <p class="mut"><strong>Une remarque, une erreur, un site que vous connaissez bien et qui ne ressemble pas à la carte ?</strong> Écrivez à <a id="ecrire" href="mailto:contact@aero-parapente.fr?subject=Retour%20sur%20A%C3%A9rologie%20parapente">contact@aero-parapente.fr</a>. Le lien ouvre votre messagerie et y joint l’adresse de la vue affichée : vous pouvez l’effacer.</p>
+ <p class="mut"><strong>Une remarque, une erreur, un site que vous connaissez bien et qui ne ressemble pas à la carte ?</strong> <a id="ecrire" href="retours.html" target="_blank" rel="noopener">Donnez votre avis</a> en deux minutes, ou écrivez à <a href="mailto:contact@aero-parapente.fr">contact@aero-parapente.fr</a>.</p>
  <details><summary>Sources et composants</summary><ul>
   <li><strong>Fonds de carte, photographies aériennes, altitudes et types de terrain :</strong> © IGN, Géoplateforme, <a href="https://cartes.gouv.fr/">cartes.gouv.fr</a> (Plan IGN, BD ORTHO, RGE ALTI, CoSIA 2021-2023), sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Données demandées à l’IGN au moment du calcul, puis transformées par l’outil. Celles de l’exemple ont été récupérées en décembre 2026.</li>
   <li><strong>Relief de l’exemple de Baulme-la-Roche :</strong> tuiles © <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, à partir de données ouvertes de l’IGN pour la France. Recoupé avec l’API altimétrique de l’IGN : écart type de 0,3 m sur 15 points.</li>
@@ -182,28 +182,28 @@
   <li><strong>Vous ne pouvez pas</strong> l’exploiter commercialement, seul ou dans un autre service, sans accord écrit de l’auteur, qui propose des licences commerciales et des partenariats. Contact : <a href="mailto:contact@aero-parapente.fr?subject=Licence%20A%C3%A9rologie%20parapente">contact@aero-parapente.fr</a>.</li>
   <li><strong>Aucune garantie :</strong> l’outil est fourni en l’état, en développement et sans validation. Le pilote reste seul juge de sa décision de voler.</li></ul></details></section>
 <script src="lib/leaflet.js"></script>
-<script id="eng" src="js/engine.js?v=52"></script>
-<script id="eng3" src="js/landcover.js?v=52"></script>
-<script id="eng2" src="js/thermal.js?v=52"></script>
-<script src="js/weather.js?v=52"></script>
-<script src="js/conditions.js?v=52"></script>
-<script src="js/view3d.js?v=52"></script>
-<script src="js/fr.js?v=52"></script>
-<script src="js/app/state.js?v=52"></script>
-<script src="js/app/point.js?v=52"></script>
-<script src="js/app/wind-field.js?v=52"></script>
-<script src="js/app/map.js?v=52"></script>
-<script src="js/app/breezes.js?v=52"></script>
-<script src="js/app/landcover-map.js?v=52"></script>
-<script src="js/app/wind-profile.js?v=52"></script>
-<script src="js/app/presets.js?v=52"></script>
-<script src="js/app/hazards.js?v=52"></script>
-<script src="js/app/launch-sites.js?v=52"></script>
-<script src="js/app/texts.js?v=52"></script>
-<script src="js/app/cross-section.js?v=52"></script>
-<script src="js/app/terrain.js?v=52"></script>
-<script src="js/app/zone-picker.js?v=52"></script>
-<script src="js/app/sharing.js?v=52"></script>
-<script src="js/app/volumes3d.js?v=52"></script>
-<script src="js/app/main.js?v=52"></script>
+<script id="eng" src="js/engine.js?v=53"></script>
+<script id="eng3" src="js/landcover.js?v=53"></script>
+<script id="eng2" src="js/thermal.js?v=53"></script>
+<script src="js/weather.js?v=53"></script>
+<script src="js/conditions.js?v=53"></script>
+<script src="js/view3d.js?v=53"></script>
+<script src="js/fr.js?v=53"></script>
+<script src="js/app/state.js?v=53"></script>
+<script src="js/app/point.js?v=53"></script>
+<script src="js/app/wind-field.js?v=53"></script>
+<script src="js/app/map.js?v=53"></script>
+<script src="js/app/breezes.js?v=53"></script>
+<script src="js/app/landcover-map.js?v=53"></script>
+<script src="js/app/wind-profile.js?v=53"></script>
+<script src="js/app/presets.js?v=53"></script>
+<script src="js/app/hazards.js?v=53"></script>
+<script src="js/app/launch-sites.js?v=53"></script>
+<script src="js/app/texts.js?v=53"></script>
+<script src="js/app/cross-section.js?v=53"></script>
+<script src="js/app/terrain.js?v=53"></script>
+<script src="js/app/zone-picker.js?v=53"></script>
+<script src="js/app/sharing.js?v=53"></script>
+<script src="js/app/volumes3d.js?v=53"></script>
+<script src="js/app/main.js?v=53"></script>
 </body></html>
